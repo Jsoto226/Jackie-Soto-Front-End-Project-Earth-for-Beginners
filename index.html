@@ -82,7 +82,7 @@
             <option value="Asia">Asia</option>
             <option value="Europe">Europe</option>
             <option value="Oceania">Oceania</option>
-            
+
           </select>
         </div>
       </section>
@@ -102,6 +102,44 @@
         <!-- JavaScript will generate country cards here -->
         <div id="country-grid" class="country-grid"></div>
       </section>
+
+      <!-- Display additional information about the selected country -->
+       <dialog id="country-details" aria-labelledby="country-name">
+
+       <!-- Allow users to return to the country directory-->
+        <form method="dialog">
+            <button type="submit" id="back-button">
+               &larr; Back to Directory 
+            </button>
+        </form>
+
+        <!-- Display the selected country's name -->
+         <h2 id="country-name"></h2>
+
+         <!-- JavaScript will insert country information here -->
+          <div id="country-information"></div>
+
+          <!-- Display neighboring countries for further exploration -->
+           <div class="border-countries">
+            <h3> Border Countries </h3>
+            <div id="border-list"></div>
+           </div>
+    </dialog>
+
+
     </main>
+
+    <!-- Footer containing agency information and copyright -->
+     <footer class="site-footer">
+        <p>
+            &copy; 2026 M.E.H &mdash; Ministry of Extraterrestrial Hospitality
+        </p>
+
+        <p class="footer-tagline">
+            All rights reserved. All enthusiam depleted.
+        </p>
+     </footer>
+
+     
   </body>
 </html>
