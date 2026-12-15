@@ -1,0 +1,10 @@
+# Ignore enviroment variables and private credentials
+.env 
+.evn.*
+
+#Ignore installed Node.js dependencies
+node_modules/
+
+#Ignore operating system files
+.DS_Store
+Thumbs.db
