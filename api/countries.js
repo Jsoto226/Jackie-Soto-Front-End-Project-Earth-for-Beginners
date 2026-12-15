@@ -4,9 +4,9 @@ module.exports = async function handler(req, res) {
   const apiKey = process.env.REST_COUNTRIES_API_KEY;
 
   try {
-    // Request country information from the REST countries API
+    // Request the first 100 countries from the REST countries API
     const response = await fetch(
-      "https://api.restcountries.com/countries/v5?q=canada",
+      "https://api.restcountries.com/countries/v5?limit=100",
       {
         headers: {
           Authorization: "Bearer " + apiKey,
