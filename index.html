@@ -54,6 +54,38 @@
           </div>
         </div>
       </section>
+
+      <!-- Search and filter country records -->
+      <section class="search-controls" aria-label="Country search and filters">
+        <!-- Search country by name -->
+        <div class="search-box">
+            
+          <label for="country-search"> Search countries </label>
+
+          <input
+            type="search"
+            id="country-search"
+            placeholder="Search for a country..."
+          />
+        </div>
+
+        <!-- Filtering countries by geographical region -->
+        <div class="filter-box">
+
+          <label for="region-filter"> Filter by region </label>
+
+          <select id="region-filter">
+
+            <option value="">All Regions</option>
+            <option value="Africa">Africa</option>
+            <option value="Americas">Americas</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="Oceania">Oceania</option>
+
+          </select>
+        </div>
+      </section>
     </main>
   </body>
 </html>
