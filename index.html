@@ -59,7 +59,7 @@
       <section class="search-controls" aria-label="Country search and filters">
         <!-- Search country by name -->
         <div class="search-box">
-            
+
           <label for="country-search"> Search countries </label>
 
           <input
@@ -82,9 +82,25 @@
             <option value="Asia">Asia</option>
             <option value="Europe">Europe</option>
             <option value="Oceania">Oceania</option>
-
+            
           </select>
         </div>
+      </section>
+
+      <!-- Display country information retrieved from the API -->
+      <section class="country-directory" aria-labelledby="directory-title">
+        <!-- Directory heading and dynamic record counter -->
+        <div class="directory-header">
+          <h2 id="directory-title">Country Directory</h2>
+
+          <p id="country-count" aria-live="polite">0 Records</p>
+        </div>
+
+        <!-- Display loading, erroro or no results messages -->
+        <p id="status-message" role="status"></p>
+
+        <!-- JavaScript will generate country cards here -->
+        <div id="country-grid" class="country-grid"></div>
       </section>
     </main>
   </body>
