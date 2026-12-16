@@ -106,20 +106,21 @@ function displayCountries(countries) {
       //   Apply the CSS styling for missing flags
       placeholder.classList.add("flag-placeholder");
 
-    // Create a seperate spaceship icon for the fallback message
-    const spaceship = document.createElement("span");
-    spaceship.classList.add("spaceship-icon");
-    spaceship.textContent = "🛸";
-    spaceship.setAttribute("aria-hidden", "true");
+      // Create a seperate spaceship icon for the fallback message
+      const spaceship = document.createElement("span");
+      spaceship.classList.add("spaceship-icon");
+      spaceship.textContent = "🛸";
+      spaceship.setAttribute("aria-hidden", "true");
 
-    // Create the missing flag message on seperate lines
-    const message = document.createElement("span");
-    message.textContent = "Flag unavailable. \nZorp is insvestigating.";
+      // Create the missing flag message on seperate lines
+      const message = document.createElement("span");
+      message.textContent =
+        "Flag abducted. \nPlease allow 3-5 business light-years.";
 
-    // Add the spaceship and message to the placeholder
-    placeholder.appendChild(spaceship);
-    placeholder.appendChild(message);
-    card.appendChild(placeholder);
+      // Add the spaceship and message to the placeholder
+      placeholder.appendChild(spaceship);
+      placeholder.appendChild(message);
+      card.appendChild(placeholder);
     }
 
     // Create the country name heading
@@ -132,6 +133,34 @@ function displayCountries(countries) {
 
     // Place the heading inside the information container
     content.appendChild(heading);
+
+    // Retrieve and format the country's population
+    const population = country.population?.toLocaleString("en-US") ?? "N/A";
+
+    // Retrieve the region and first available capital
+    const region = country.region || "N/A";
+    const capital = country.capitals?.[0]?.name || "N/A";
+
+    // Organize country statistics into reusable label-value pairs
+    const statistics = [
+      ["Population", population],
+      ["Region", region],
+      ["Capital", capital],
+    ];
+
+    //  Genera a paragraph for each country statistic
+    statistics.forEach(([label, value]) => {
+      const paragraph = document.createElement("p");
+      const strong = document.createElement("strong");
+
+      // Emphasize the label and safely insert the API value
+      strong.textContent = `${label}: `;
+      paragraph.appendChild(strong);
+      paragraph.append(value);
+
+      // Add each statistic beneath the country name
+      content.appendChild(paragraph);
+    });
 
     // Assemble the card and add it to the directory
     card.appendChild(content);
