@@ -346,7 +346,7 @@ main {
 /* Emphasize the country directory heading */
 .directory-header h2 {
   font-size: 1.75rem;
-  font-weight:700;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
@@ -388,7 +388,9 @@ main {
   border-radius: var(--radius-medium);
   overflow: hidden;
   text-decoration: none;
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
 }
 
 /* Lift the card slightly when users hover over it */
@@ -437,3 +439,26 @@ main {
   font-weight: 600;
 }
 
+/* Maintain consistent card dimensions when flags are unavailable */
+.flag-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 180px;
+  padding: 24px;
+  background-color: var(--bg-primary);
+  color: var(--accent-secondary);
+  font-family: var(--font-detail);
+  font-size: 0.9rem;
+  text-align: center;
+  white-space: pre-line;
+}
+
+/* Emphasize the spaceship above the fallback message */
+.spaceship-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 12px;
+}
