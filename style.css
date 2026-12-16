@@ -1,0 +1,160 @@
+/* Import fonts for headings, body text, and agency details */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap");
+
+/* GLOBAL VARIABLES - DEFAULT DARK THEME */
+
+:root {
+  /* Background colors */
+  --bg-primary: #0b0e21;
+  --bg-secondary: #28334d;
+
+  /* Text colors */
+  --text-primary: #fff6e5;
+  --text-secondary: #b8bbd0;
+
+  /* Brand and accent colors */
+  --accent-primary: #d4f542;
+  --accent-secondary: #c49be8;
+  --accent-yellow: #ffde59;
+  --accent-purple: #503278;
+
+  /* Typography */
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-detail: "Space Mono", monospace;
+
+  /* Reusable design measurements */
+  --radius-small: 8px;
+  --radius-medium: 16px;
+  --radius-large: 24px;
+}
+
+/* GLOBAL RESET AND BASE STYLES */
+
+/* Remove default spacing and simplify element sizing */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Apply the default theme and typography across both pages */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Maintain consistent typography across all headings */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+}
+
+/* Allow form controls to inherit the website's typography */
+button,
+input,
+select { 
+    font: inherit;
+}
+
+/*  Indicate which elements are clickable */
+button,
+select {
+    cursor:pointer;
+}
+
+/* Keep links readable agains the dark background */
+a {
+    color: var(--accent-primary);
+}
+
+/* Prevent images from overflowing their containers */
+img {
+    display:block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* WEBSITE HEADER AND NAVIGATION */
+
+/* Position the logo and them controls on opposite sides */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px 6%;
+    border-bottom: 1px solid var(--bg-secondary);
+}
+
+/* Keeping the planet icon and website title together */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Style the website title */
+.logo h1 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary)
+}
+
+/* Increase the size of the planet icon */
+.logo span {
+    font-size: 2rem;
+}
+
+/* Grouping three theme buttons together */
+.theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-medium)
+}
+
+/*  Style individual theme selection buttons */
+.theme-switcher button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background-color: transparent;
+    color: var(--text-secondary);
+    border:none;
+    border-radius: var(--radius-small);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Provide visual feedback when hovering over inactive themes */
+.theme-switcher button[aria-pressed="false"]:hover {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Highlight the currently selected theme */
+.theme-switcher button[aria-pressed="true"] {
+    background-color: var(--accent-primary);
+    color: var(--bg-primary);
+    font-weight: 700;
+}
+
+/*  Help keyboard users identify the focused button */
+.theme-switcher button:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 2px;
+}
