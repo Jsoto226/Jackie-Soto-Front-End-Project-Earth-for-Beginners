@@ -313,6 +313,26 @@ main {
   opacity: 1;
 }
 
+/* Improve the visibility of the search clear button */
+#country-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background-color: var(--accent-secondary);
+  cursor: pointer;
+
+  /* Create an X-shaped icon */
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6L18 18M18 6L6 18' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+/* Highlight the clear button when hovering */
+#country-search::-webkit-search-cancel-button:hover {
+  background-color: var(--accent-primary);
+}
+
 /* Provide visual feedback when hovering over controls */
 #country-search:hover,
 #region-filter:hover {
