@@ -254,3 +254,125 @@ main {
   outline: 2px solid var(--accent-secondary);
   outline-offset: 4px;
 }
+/*  SEARCH AND REGION FILTER CONTROLS */
+
+/* Arrange search and filter controls horizontally*/
+.search-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+/* Stack each label above its corresponding input */
+.search-box,
+.filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Give the search field more available space */
+.search-box {
+  flex: 1 1 300px;
+  max-width: 600px;
+}
+
+/* Maintain a comfortable width for the region dropdown */
+.filter-box {
+  flex: 1 1 200px;
+  max-width: 250px;
+}
+
+/* Keep search and filter labels readable and consistent */
+.search-controls label {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Applying consistend styling to the search and region controls */
+#country-search,
+#region-filter {
+  width: 100%;
+  padding: 16px 20px;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2px solid transparent;
+  border-radius: var(--radius-medium);
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+/* Make placeholder text distinguisable from user input */
+#country-search::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+/* Provide visual feedback when hovering over controls */
+#country-search:hover,
+#region-filter:hover {
+  border-color: var(--accent-secondary);
+}
+
+/* Highlight the active control during keyboard navigation */
+#country-search:focus,
+#region-filter:focus {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+/* COUNTRY DIRECTORY AND GRID LAYOUT */
+
+/* Create spacing between the directory and footer */
+.country-directory {
+  margin-bottom: 64px;
+}
+
+/* Position the directory title and record count */
+.directory-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+/* Emphasize the country directory heading */
+.directory-header h2 {
+  font-size: 1.75rem;
+  font-weight:700;
+  color: var(--text-primary);
+}
+
+/* Style the dynamic record counter */
+#country-count {
+  font-family: var(--font-detail);
+  font-size: 0.9rem;
+  color: var(--accent-secondary);
+}
+
+/* Automatically adjust the number of country cards per row */
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 28px;
+}
+
+/* Display loading messages and API feedback */
+#status-message {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* Only add spacing when a status message exists */
+#status-message:not(:empty) {
+  padding: 32px 0;
+}
+
