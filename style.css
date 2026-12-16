@@ -376,3 +376,64 @@ main {
   padding: 32px 0;
 }
 
+/* INDIVIDUAL COUNTRY CARDS */
+
+/* Create a consistent appearance for each country card */
+.country-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2px solid transparent;
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Lift the card slightly when users hover over it */
+.country-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-secondary);
+}
+
+/* Highlight cards during keyboard navigation */
+.country-card:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 4px;
+}
+
+/* Display flags consistently without distorting their proportions */
+.country-card img {
+  width: 100;
+  height: 180px;
+  object-fit: contain;
+  background-color: var(--bg-primary);
+}
+
+/* Add breathing room around country information */
+.card-content {
+  padding: 24px;
+}
+
+/* Emphasize the country name */
+.card-content h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* Style individual country statistics */
+.card-content p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* Distinguish statistic labels from their values */
+.card-content strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
