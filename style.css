@@ -462,3 +462,18 @@ main {
   line-height: 1;
   margin-bottom: 12px;
 }
+
+/*  STATUS AND SEARCH FEEDBACK */
+
+/* Highlight loading, error and empty search messages */
+#status-message:not(:empty) {
+  background-color: var(--bg-secondary);
+  color: var(--accent-secondary);
+  border-radius: var(--radius-medium);
+  padding: 24px;
+  margin: 24px 0;
+  text-align: center;
+  font-family: "Space Mono", monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+}

@@ -14,8 +14,26 @@ const regionFilter = document.getElementById("region-filter");
 // Connect JavaScript to the random country button
 const randomCountry = document.getElementById("random-country");
 
-// Store countey records for searching and filtering
+// Store country records for searching and filtering
 let allCountries = [];
+
+// Store Zorp's increasingly frustrated search Responses
+const zorpResponses = [
+  "👽 Per my last transmission, I am not a country.",
+  "👽 Did you just Google me at my own workplace.",
+  "👽 An entire planet to explore and you're looking for me?",
+  "👽 Obsessed with me? Understandable.",
+  "👽 My therapist said I need to establish boundaries.",
+  "👽 I'm CC'ing my supevisor.",
+  "👽 That's it! I am using my PTO.",
+  "🛸🏖️ Zorp is currently unavailable. Please allow 3-5 business light-years.",
+];
+
+// Track which response Zorp should deliver next
+let zorpIndex = 0;
+
+// Track whether the previous search was for Zorp
+let wasSearchingZorp = false;
 
 // =================================
 // FETCH COUNTRY DATA
@@ -69,7 +87,7 @@ function displayCountries(countries) {
   countryGrid.replaceChildren();
 
   // Update the record count based on displayed countries
-  countryCount.textContent = `${countries.length} Records`;
+  countryCount.textContent = `${countries.length} ${countries.length === 1 ? "Record" : "Records"}`;
 
   // Loop through each country in the array
   countries.forEach((country) => {
@@ -148,7 +166,7 @@ function displayCountries(countries) {
       ["Capital", capital],
     ];
 
-    //  Genera a paragraph for each country statistic
+    //  Generate a paragraph for each country statistic
     statistics.forEach(([label, value]) => {
       const paragraph = document.createElement("p");
       const strong = document.createElement("strong");
@@ -167,3 +185,62 @@ function displayCountries(countries) {
     countryGrid.appendChild(card);
   });
 }
+// ===================================
+// SEARCH AND FILTER COUNTRIES
+// ===================================
+
+// Filter countries based on the user's search
+function filterCountries() {
+  // Normalize the search to ignore capitalization and extra spaces
+  const searchTerm = countrySearch.value.toLowerCase().trim();
+
+  //   Retrieve the region selected by the user
+  const selectedRegion = regionFilter.value;
+
+  // Create a new array containing matching countries
+  const filteredCountries = allCountries.filter((country) => {
+    const name = country.names.common.toLowerCase();
+
+    //    Check whether the country matches the search
+    const matchesSearch = name.includes(searchTerm);
+
+    // Allow all regions or match the selected region
+    const matchesRegion =
+      selectedRegion === "" || country.region === selectedRegion;
+
+    //   Include countries that satisfy both conditions
+    return matchesSearch && matchesRegion;
+  });
+
+  // Update the directory with matching results
+  displayCountries(filteredCountries);
+
+  //   Activate Zorp's Easter egg wjen searching for his name
+  if (searchTerm === "zorp") {
+    // Deliver a new response only when starting a new Zorp search
+    if (!wasSearchingZorp) {
+      statusMessage.textContent = zorpResponses[zorpIndex];
+
+      //  Advance to the next response and loop back after the last
+      zorpIndex = (zorpIndex + 1) % zorpResponses.length;
+    }
+
+    wasSearchingZorp = true;
+  } else {
+    // Allow Zorp to respond again on the next search
+    wasSearchingZorp = false;
+
+    //  Provide feedback when no countries match
+    if (filteredCountries.length === 0) {
+      statusMessage.textContent =
+        "🛸 No Earth records found. Try another country or region.";
+    } else {
+      statusMessage.textContent = "";
+    }
+  }
+}
+// Update search results whenever the user types
+countrySearch.addEventListener("input", filterCountries);
+
+// Update results whenever the user selects a region
+regionFilter.addEventListener("change", filterCountries);
