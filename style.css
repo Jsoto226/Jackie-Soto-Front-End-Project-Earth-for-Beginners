@@ -29,6 +29,45 @@
   --radius-large: 24px;
 }
 
+/* Override the default colors for light mode */
+:root[data-theme="light"] {
+  /* Background colors */
+  --bg-primary: #e3e5ed;
+  --bg-secondary: #f2f3f8;
+
+  /* Text colors */
+  --text-primary: #171b32;
+  --text-secondary: #424b65;
+
+  /* Brand and accent colors */
+  --accent-primary: #d4f542;
+  --accent-secondary: #68409b;
+  --accent-yellow: #ffde59;
+  --accent-purple: #503278;
+}
+/* /* Improve button text contrast in light mode */
+:root[data-theme="light"] #random-country,
+:root[data-theme="light"] #light-mode[aria-pressed="true"] {
+  color: var(--text-primary)
+}
+
+/* Apply Zorp's extraterrestrial color pallete */
+:root[data-theme="zorp"] {
+  /* Background colors */
+  --bg-primary: #160d2b;
+  --bg-secondary: #302050;
+
+  /* Text colors */
+  --text-primary: #fff6e5;
+  --text-secondary: #d2c4ea;
+
+  /* Brand and accent colors */
+  --accent-primary: #c6ff3d;
+  --accent-secondary: #58f5e5;
+  --accent-yellow: #ffe36e;
+  --accent-purple: #7046a8;
+}
+
 /* GLOBAL RESET AND BASE STYLES */
 
 /* Remove default spacing and simplify element sizing */
