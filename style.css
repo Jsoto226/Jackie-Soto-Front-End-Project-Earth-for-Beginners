@@ -48,7 +48,7 @@
 /* /* Improve button text contrast in light mode */
 :root[data-theme="light"] #random-country,
 :root[data-theme="light"] #light-mode[aria-pressed="true"] {
-  color: var(--text-primary)
+  color: var(--text-primary);
 }
 
 /* Apply Zorp's extraterrestrial color pallete */
@@ -231,7 +231,17 @@ main {
   display: flex;
   justify-content: center;
   align-items: center;
-  flex: 1 1 300px;
+  flex: 1.2 1 400px;
+  min-width: 0;
+}
+
+/* Scale Zorp's illustration without distorting its proportions */
+.hero-image img {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  object-fit: contain;
 }
 
 /* Give the agency name an official space-themed appearance */
@@ -554,7 +564,7 @@ main {
 
 /* Keep country details hidden until valid data is availabl */
 .country-details[hidden] {
-  display:none;
+  display: none;
 }
 
 /* Center the country's flag within its container */
@@ -578,7 +588,6 @@ main {
   font-size: 1rem;
   line-height: 1.8;
   color: var(--accent-secondary);
-  
 }
 
 /* Emphasized the decorative missing flag icon */
@@ -756,7 +765,7 @@ main {
   margin-top: 8px;
   font-family: var(--font-detail);
   font-size: 0.8125rem;
-  color: var(--accent-secondary)
+  color: var(--accent-secondary);
 }
 
 /* Provide attribution to our country data source */
@@ -777,15 +786,49 @@ main {
 /* Provide visual feedback for mouse and keyboard users */
 .api-credit a:hover,
 .api-credit a:focus-visible {
-  color: var(--text-primary)
+  color: var(--text-primary);
 }
 
 /* MOBILE REFINEMENTS */
 
 /* Match the region filter width to the search fields on mobile */
 @media (max-width: 600px) {
+  .hero {
+    padding: 28px 0;
+    gap: 20px;
+  }
+
+  .hero-image {
+    max-width: 360px;
+  }
+
   .filter-box {
     width: 100%;
     max-width: 100%;
+  }
+}
+
+/* Center the hero content when Zorp stacks below the introduction */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px 0;
+    text-align: center;
+  }
+
+  .hero-content {
+    flex: none;
+    width: 100%;
+  }
+
+  .hero-image {
+    flex: none;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  #random-country {
+    margin-inline: auto;
   }
 }
