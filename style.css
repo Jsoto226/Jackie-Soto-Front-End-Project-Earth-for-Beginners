@@ -562,6 +562,26 @@ main {
   overflow: hidden;
 }
 
+/* Style the placeholder when a country flag is unavailable */
+#country-flag:not(:has(img)) {
+  min-height: clamp(220px, 30vw, 380px);
+  padding: 32px;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+  font-family: var(--font-detail);
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--accent-secondary);
+  
+}
+
+/* Emphasized the decorative missing flag icon */
+#country-flag .missing-flag-icon {
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1;
+}
+
 /* Preserve the flag's original proportions */
 #country-flag img {
   display: block;
@@ -711,4 +731,25 @@ main {
   font-family: "Space Mono", monospace;
   font-size: 0.8rem;
   color: var(--accent-secondary);
+}
+
+/* SITE FOOTER */
+
+/* Seperate agency information from the main content */
+.site-footer {
+  margin-top: 80px;
+  padding: 32px 24px;
+  border-top: 1px solid var(--bg-secondary);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* Give the agency disclaimer a distinct personality */
+.footer-tagline {
+  margin-top: 8px;
+  font-family: var(--font-detail);
+  font-size: 0.8125rem;
+  color: var(--accent-secondary)
 }

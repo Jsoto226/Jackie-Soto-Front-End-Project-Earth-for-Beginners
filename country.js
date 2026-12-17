@@ -103,10 +103,21 @@ function displayCountryDetails(country, countries) {
 
     countryFlag.appendChild(flag);
   } else {
-    // Provide feedback when a flag is unavailable
-    countryFlag.textContent =
-      "🛸 Flag abducted. Please allow 3-5 business light-years";
+    // Create a separate icon for the missing flag
+    const ufo = document.createElement("span");
+    ufo.textContent = "🛸";
+    ufo.classList.add("missing-flag-icon");
+    ufo.setAttribute("aria-hidden", "true");
+
+    // Create the missing flag message
+    const message = document.createElement("p");
+    message.textContent =
+      "Flag abducted. Please allow 3-5 business light-years";
+
+    // Add both elements to the flag container
+    countryFlag.append(ufo, message);
   }
+
   //   Retrieve the first available native country name
   const nativeName =
     Object.values(country.names.native || {})[0]?.common || "Unavailable";

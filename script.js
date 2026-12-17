@@ -43,7 +43,7 @@ let wasSearchingZorp = false;
 async function fetchCountries() {
   try {
     // Inform users that country data is loading
-    statusMessage.textContent = "Retrieve Eartch records ...";
+    statusMessage.textContent = "Retrieve Earth records ...";
 
     // Request country data without exposing our API key
     const response = await fetch("/api/countries");
