@@ -320,14 +320,13 @@ main {
 }
 /*  SEARCH AND REGION FILTER CONTROLS */
 
-/* Arrange search and filter controls horizontally*/
+/* Arrange search and filter controls in a 70/30 layout */
 .search-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-bottom: 48px;
+  display: grid;
+  grid-template-columns: 7fr 3fr;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 32px;
 }
 
 /* Stack each label above its corresponding input */
@@ -336,18 +335,40 @@ main {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  position: relative;
 }
 
-/* Give the search field more available space */
-.search-box {
-  flex: 1 1 300px;
-  max-width: 600px;
+/* Display a theme-aware magnifying glass icon */
+.search-box::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  bottom: 17px;
+  width: 26px;
+  height: 26px;
+  background-color: var(--text-primary);
+  mask-image: url("assets/icons/search.svg");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  pointer-events: none;
 }
 
-/* Maintain a comfortable width for the region dropdown */
-.filter-box {
-  flex: 1 1 200px;
-  max-width: 250px;
+/* Display a theme-aware dropdown arrow */
+.filter-box::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  bottom: 17px;
+  width: 26px;
+  height: 26px;
+  background-color: var(--text-primary);
+  mask-image: url("assets/icons/chevron-down.svg");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  pointer-events:none;
 }
 
 /* Keep search and filter labels readable and consistent */
@@ -362,13 +383,38 @@ main {
 #country-search,
 #region-filter {
   width: 100%;
-  padding: 16px 20px;
+  height: 60px;
+  padding: 12px 24px;
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--accent-secondary);
+  border-radius: var(--radius-medium);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  transition: border-color 0.3s ease;
+}
+
+/* Prevent search text from overlapping the icon */
+#country-search {
+  padding-left: 60px;
+}
+
+/* Replace the default dropdown arrow with out custom icon */
+#region-filter {
+  appearance: none;
+  padding-right: 60px;
+}
+
+/* Keep dropdown option readable in every theme */
+#region-filter option {
   background-color: var(--bg-secondary);
   color: var(--text-primary);
-  border: 2px solid transparent;
-  border-radius: var(--radius-medium);
-  font-size: 1rem;
-  transition: border-color 0.3s ease;
+}
+
+/* Apply the theme accent to the selected region */
+#region-filter option:checked {
+  background-color: var(--accent-secondary);
+  color: var(--bg-primary)
 }
 
 /* Make placeholder text distinguisable from user input */
@@ -831,9 +877,10 @@ main {
     max-width: 360px;
   }
 
-  .filter-box {
-    width: 100%;
-    max-width: 100%;
+  /* Stack search and filter controls on mobile */
+  .search-controls {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 
