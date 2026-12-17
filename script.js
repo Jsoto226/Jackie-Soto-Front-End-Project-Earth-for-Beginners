@@ -244,3 +244,24 @@ countrySearch.addEventListener("input", filterCountries);
 
 // Update results whenever the user selects a region
 regionFilter.addEventListener("change", filterCountries);
+
+// Select a random country from the available records
+function selectRandomCountry() {
+  // Prevent selection before country data has loaded
+  if (allCountries.length === 0) {
+    return;
+  }
+
+  // Generate a random position within the countries array
+  const randomIndex = Math.floor(Math.random() * allCountries.length);
+
+  // Retrieve the country at the selected position
+  const selectedCountry = allCountries[randomIndex];
+
+  //  Navigate to the selected country's details page using its unique ID
+  window.location.href = `country.html?id=${encodeURIComponent(selectedCountry.uuid)}`;
+}
+
+  // Select a random destination when the user click the button
+  randomCountry.addEventListener("click", selectRandomCountry);
+
