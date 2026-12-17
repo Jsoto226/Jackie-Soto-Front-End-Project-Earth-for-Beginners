@@ -754,6 +754,27 @@ main {
   color: var(--accent-secondary)
 }
 
+/* Provide attribution to our country data source */
+.api-credit {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+/* Make the API attribution link easy to identify */
+.api-credit a {
+  color: var(--accent-secondary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Provide visual feedback for mouse and keyboard users */
+.api-credit a:hover,
+.api-credit a:focus-visible {
+  color: var(--text-primary)
+}
+
 /* MOBILE REFINEMENTS */
 
 /* Match the region filter width to the search fields on mobile */
