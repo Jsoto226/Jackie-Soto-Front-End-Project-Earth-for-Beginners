@@ -131,7 +131,7 @@ img {
   flex-wrap: wrap;
   gap: 16px;
   width: 88%;
-  max-width: 1400px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 12px 0;
   border-bottom: 2px solid var(--accent-secondary);
@@ -154,10 +154,12 @@ img {
   color: var(--text-primary);
 }
 
-/* Scale the planet icon alongside the website title */
-.logo span {
-  font-size: clamp(2rem, 3vw, 3rem);
-  line-height: 1;
+/* Scale the custom Saturn logo across screen sizes */
+.logo-icon {
+  display: block;
+  width: clamp(48px, 5vw, 76px);
+  height:auto;
+  flex-shrink: 0;
 }
 
 /* Grouping three theme buttons together */
@@ -800,6 +802,20 @@ main {
 
 /* Match the region filter width to the search fields on mobile */
 @media (max-width: 600px) {
+  /* Center branding and theme controls on mobile */
+  .site-header {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 0;
+  }
+
+  /* Kepp theme buttons comfortable on smaller screens */
+  .theme-switcher button {
+    padding: 8px 14px;
+    font-size: 0.95rem;
+  }
+
   .hero {
     padding: 28px 0;
     gap: 20px;

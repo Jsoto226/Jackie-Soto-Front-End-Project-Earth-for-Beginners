@@ -1,0 +1,35 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 100 60"
+>
+  <!-- Tilt the planet and its rings -->
+  <g transform="rotate(-15 50 30)">
+
+    <!-- Back of Saturn's ring -->
+    <ellipse
+      cx="50"
+      cy="30"
+      rx="47"
+      ry="10"
+      fill="none"
+      stroke="#D4FA37"
+      stroke-width="3"
+    />
+
+    <!-- Planet -->
+    <circle
+      cx="50"
+      cy="30"
+      r="23"
+      fill="#D4FA37"
+    />
+
+    <!-- Front of Saturn's ring -->
+    <path
+      d="M 27 38 A 47 10 0 0 0 73 38"
+      fill="none"
+      stroke="#0B1024"
+      stroke-width="4"
+    />
+  </g>
+</svg>
