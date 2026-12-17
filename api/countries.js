@@ -52,6 +52,12 @@ module.exports = async function handler(req, res) {
       offset += data.data.objects.length;
     } // End of while loop
 
+    // Cache country data to reduce unnecessary API requests
+    res.setHeader(
+      "Cache-Control",
+      "public, max-age=21600, s-maxage=43200"
+    );
+
     //   Return all collected countries to the frontend
     return res.status(200).json(allCountries);
   } catch (error) {
