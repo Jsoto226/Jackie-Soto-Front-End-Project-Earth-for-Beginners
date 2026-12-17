@@ -123,15 +123,18 @@ img {
 
 /* WEBSITE HEADER AND NAVIGATION */
 
-/* Position the logo and them controls on opposite sides */
+/* /* /* Align the header with the main content  */
 .site-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
-  padding: 24px 6%;
-  border-bottom: 1px solid var(--bg-secondary);
+  gap: 16px;
+  width: 88%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--accent-secondary);
 }
 
 /* Keeping the planet icon and website title together */
@@ -141,27 +144,31 @@ img {
   gap: 12px;
 }
 
-/* Style the website title */
+/* Scale the website title across different screen sizes */
 .logo h1 {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
   font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 
-/* Increase the size of the planet icon */
+/* Scale the planet icon alongside the website title */
 .logo span {
-  font-size: 2rem;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1;
 }
 
 /* Grouping three theme buttons together */
 .theme-switcher {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px;
-  background-color: var(--bg-secondary);
-  border-radius: var(--radius-medium);
+  gap: 2px;
+  padding: 3px;
+  background-color: transparent;
+  border: 2px solid var(--accent-secondary);
+  border-radius: 999px;
 }
 
 /*  Style individual theme selection buttons */
@@ -169,12 +176,12 @@ img {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 16px;
+  padding: 8px 18px;
   background-color: transparent;
   color: var(--text-secondary);
   border: none;
-  border-radius: var(--radius-small);
-  font-size: 0.9rem;
+  border-radius: 999px;
+  font-size: 1rem;
   font-weight: 600;
   transition:
     background-color 0.3s ease,
