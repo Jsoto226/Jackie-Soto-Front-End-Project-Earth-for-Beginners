@@ -107,6 +107,9 @@ function displayCountries(countries) {
     //  Only create an image when a flag is available
     if (flagUrl) {
       const flag = document.createElement("img");
+      // Reserve space for the flag before it loads
+      flag.width = 320;
+      flag.height = 180;
 
       // Assign the flag image and accessible description
       flag.src = flagUrl;
@@ -262,6 +265,5 @@ function selectRandomCountry() {
   window.location.href = `country.html?id=${encodeURIComponent(selectedCountry.uuid)}`;
 }
 
-  // Select a random destination when the user click the button
-  randomCountry.addEventListener("click", selectRandomCountry);
-
+// Select a random destination when the user click the button
+randomCountry.addEventListener("click", selectRandomCountry);

@@ -466,7 +466,7 @@ main {
 
 /* Display flags consistently without distorting their proportions */
 .country-card img {
-  width: 100;
+  width: 100%;
   height: 180px;
   object-fit: contain;
   background-color: var(--bg-primary);
