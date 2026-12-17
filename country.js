@@ -22,6 +22,9 @@ const countryInformation = document.getElementById("country-information");
 const borderList = document.getElementById("border-list");
 const statusMessage = document.getElementById("status-message");
 
+// Access the country details section
+const countryDetails = document.querySelector(".country-details");
+
 // ======================
 // FETCH COUNTRY DETAILS
 // ======================
@@ -65,6 +68,9 @@ async function fetchCountryDetails() {
 
     // Display the selected country's information
     displayCountryDetails(selectedCountry, countries);
+
+    // Reveal the section after successfully displaying a country
+    countryDetails.hidden = false;
   } catch (error) {
     // Log technical details for debugging
     console.error("Country details error:", error.message);

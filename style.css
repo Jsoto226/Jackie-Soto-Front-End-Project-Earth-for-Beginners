@@ -552,6 +552,11 @@ main {
   margin-top: 48px;
 }
 
+/* Keep country details hidden until valid data is availabl */
+.country-details[hidden] {
+  display:none;
+}
+
 /* Center the country's flag within its container */
 #country-flag {
   display: flex;
