@@ -753,3 +753,13 @@ main {
   font-size: 0.8125rem;
   color: var(--accent-secondary)
 }
+
+/* MOBILE REFINEMENTS */
+
+/* Match the region filter width to the search fields on mobile */
+@media (max-width: 600px) {
+  .filter-box {
+    width: 100%;
+    max-width: 100%;
+  }
+}
