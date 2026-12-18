@@ -1,0 +1,52 @@
+// Locate the decorative starfield container
+const starfield = document.getElementById("zorp-starfield");
+
+// Define the number of stars
+const starCount = 120;
+
+// Define the available star colors
+const starColors = [
+  "#fff6e5", // Warm ivory
+  "#d2c4ea", // Soft lavender
+  "#5de8d5", // Turquoise
+  "#d4f542", // Electric lime
+];
+
+// Generate randomly positioned stars
+function createStars() {
+  if (!starfield) return;
+
+  // Prevent duplicate stars
+  starfield.replaceChildren();
+
+  for (let i = 0; i < starCount; i++) {
+    // Create an individual star
+    const star = document.createElement("span");
+    star.classList.add("zorp-star");
+
+    // Randomize the star's position
+    star.style.left = `${Math.random() * 100}%`;
+    star.style.top = `${Math.random() * 100}%`;
+
+    // Randomize the star's size between 1 and 4 pixels
+    const size = Math.random() * 3 + 1;
+    star.style.width = `${size}px`;
+    star.style.height = `${size}px`;
+
+    // Randomly select a color
+    const colorIndex = Math.floor(Math.random() * starColors.length);
+    star.style.color = starColors[colorIndex];
+
+    // Give each star an independent twinkling speed
+    star.style.animationDuration = `${Math.random() * 4 + 3}s`;
+
+    // Start each star at a different point in its animation
+    star.style.animationDelay = `${Math.random() * -7}s`;
+
+    // Add the star to the background
+    starfield.appendChild(star);
+  }
+}
+
+// Initialize the starfield
+createStars();

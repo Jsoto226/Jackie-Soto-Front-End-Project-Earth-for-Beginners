@@ -3,15 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Country Details | Earth for Beginnners</title>
+    <title>Earth for Beginners</title>
     <!-- Custom Saturn favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/icons/saturn.svg" />
 
     <link rel="stylesheet" href="style.css" />
+    <!-- Zorp mode visual effects -->
+    <link rel="stylesheet" href="zorp-effects.css" />
     <script src="theme.js" defer></script>
-    <script src="country.js" defer></script>
+    <script src="script.js" defer></script>
+    <!-- Zorp mode interactive effects -->
+    <script src="zorp-effects.js" defer></script>
   </head>
   <body>
+    <!-- Decorative starfield for Zorp mode -->
+    <div id="zorp-starfield" aria-hidden="true"></div>
     <!-- Website header and theme controls -->
     <header class="site-header">
       <!-- Branding -->
@@ -86,7 +92,9 @@
         </a>
       </p>
 
-      <p class="footer-tagline">All rights reserved. All enthusiasm depleted.</p>
+      <p class="footer-tagline">
+        All rights reserved. All enthusiasm depleted.
+      </p>
     </footer>
   </body>
 </html>
