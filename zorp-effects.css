@@ -54,3 +54,71 @@
     animation: none;
   }
 }
+
+/* ========================================
+   SHOOTING STARS
+/* ======================================== 
+
+/* Create a glowing shooting star and fading trail */
+.zorp-shooting-star {
+  position: absolute;
+  width: 140px;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #d2c4ea,
+    #5de8d5,
+    #fff6e5
+  );
+  filter: drop-shadow(0 0 6px #5de8d5);
+  pointer-events: none;
+  opacity: 0;
+  animation: zorp-shoot 1.5s ease-out forwards;
+}
+
+/* Create the bright leading point of the shooting star */
+.zorp-shooting-star::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #fff6e5;
+  box-shadow:
+    0 0 6px #fff6e5,
+    0 0 12px #5de8d5;
+}
+
+/* Travel diagonally across the sky */
+@keyframes zorp-shoot {
+  0% {
+    transform: translate(0, 0) rotate(30deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translate(60vw, 34.64vw) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+/* Disable shooting stars for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  .zorp-shooting-star {
+    display: none;
+    animation: none;
+  }
+}

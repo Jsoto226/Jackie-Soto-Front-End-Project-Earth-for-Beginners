@@ -50,3 +50,48 @@ function createStars() {
 
 // Initialize the starfield
 createStars();
+
+// Create an individual shooting star
+function createShootingStar() {
+  if (!starfield) return;
+
+  // Only activate shooting stars in Zorp mode
+  if (document.documentElement.dataset.theme !== "zorp") return;
+
+  // Respect reduced-motion preferences
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  // Create the shooting star
+  const shootingStar = document.createElement("span");
+  shootingStar.classList.add("zorp-shooting-star");
+
+  // Randomize the starting position
+  shootingStar.style.left = `${Math.random() * 40 - 10}%`;
+  shootingStar.style.top = `${Math.random() * 40}%`;
+
+  // Add the shooting star to the background
+  starfield.appendChild(shootingStar);
+
+  // Remove the shooting star after its animation finishes
+  shootingStar.addEventListener("animationend", () => {
+    shootingStar.remove();
+  });
+
+  // Clean up if the animation is interrupted
+  setTimeout(() => shootingStar.remove(), 2000);
+}
+
+// Schedule shooting stars at random intervals
+function scheduleShootingStar() {
+  const delay = Math.random() * 10000 + 8000;
+
+  setTimeout(() => {
+    createShootingStar();
+    scheduleShootingStar();
+  }, delay);
+}
+
+// Initialize the shooting star sequence
+scheduleShootingStar();
