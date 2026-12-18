@@ -8,10 +8,20 @@
     <link rel="icon" type="image/svg+xml" href="assets/icons/saturn.svg" />
 
     <link rel="stylesheet" href="style.css" />
+    <!-- Zorp mode visual effects -->
+    <link rel="stylesheet" href="zorp-effects.css" />
     <script src="theme.js" defer></script>
     <script src="script.js" defer></script>
+    <!-- Zorp mode interactive effects -->
+    <script src="zorp-effects.js" defer></script>
   </head>
   <body>
+    <body>
+  <!-- Decorative starfield for Zorp mode -->
+  <div id="zorp-starfield" aria-hidden="true"></div>
+
+  <!-- Website header and theme controls -->
+  <header class="site-header">
     <!-- Website header and theme controls -->
     <header class="site-header">
       <!-- Branding -->
@@ -132,7 +142,9 @@
         </a>
       </p>
 
-      <p class="footer-tagline">All rights reserved. All enthusiasm depleted.</p>
+      <p class="footer-tagline">
+        All rights reserved. All enthusiasm depleted.
+      </p>
     </footer>
   </body>
 </html>
