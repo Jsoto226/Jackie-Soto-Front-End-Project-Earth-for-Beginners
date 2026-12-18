@@ -95,3 +95,56 @@ function scheduleShootingStar() {
 
 // Initialize the shooting star sequence
 scheduleShootingStar();
+
+// Create a UFO flyby
+function createUFO() {
+  const starfield = document.getElementById("zorp-starfield");
+
+  if (!starfield) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const ufo = document.createElement("span");
+
+  ufo.classList.add("zorp-ufo");
+  ufo.textContent = "🛸";
+  ufo.setAttribute("aria-hidden", "true");
+
+  // Random flight altitude
+  ufo.style.top = `${Math.random() * 40 + 10}%`;
+
+  starfield.appendChild(ufo);
+
+  // Remove UFO after its flight
+  ufo.addEventListener("animationend", () => {
+    ufo.remove();
+  });
+
+  // Backup cleanup
+  setTimeout(() => {
+    ufo.remove();
+  }, 15000);
+}
+
+// Schedule random UFO flybys
+function scheduleUFO() {
+  const delay = Math.random() * 20000 + 20000;
+
+  setTimeout(() => {
+    if (
+      document.getElementById("zorp-mode")
+        ?.getAttribute("aria-pressed") === "true" &&
+      !document.hidden &&
+      !document.querySelector(".zorp-ufo")
+    ) {
+      createUFO();
+    }
+
+    scheduleUFO();
+  }, delay);
+}
+
+// Start UFO scheduling
+scheduleUFO();
