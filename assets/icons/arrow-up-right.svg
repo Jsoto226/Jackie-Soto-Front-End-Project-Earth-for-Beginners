@@ -1,0 +1,15 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="black"
+  stroke-width="2.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <!-- Diagonal arrow shaft -->
+  <path d="M5 19 L19 5" />
+
+  <!-- Arrowhead -->
+  <polyline points="5,5 19,5 19,19" />
+</svg>

@@ -45,10 +45,20 @@
   --accent-yellow: #ffde59;
   --accent-purple: #503278;
 }
-/* /* Improve button text contrast in light mode */
+/* Improve button text contrast in light mode */
 :root[data-theme="light"] #random-country,
 :root[data-theme="light"] #light-mode[aria-pressed="true"] {
   color: var(--text-primary);
+}
+
+/* Improve country card arrow constrast in light mode */
+:root[data-theme="light"] .card-content::after {
+  background-color: var(--accent-purple);
+}
+
+/* Improve country card hover contrast in light mode */
+:root[data-theme="light"] .country-card:hover {
+  border-color: var(--text-primary);
 }
 
 /* Apply Zorp's extraterrestrial color pallete */
@@ -475,23 +485,29 @@ main {
 
 /* Emphasize the country directory heading */
 .directory-header h2 {
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
   color: var(--text-primary);
 }
 
 /* Style the dynamic record counter */
 #country-count {
   font-family: var(--font-detail);
-  font-size: 0.9rem;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
   color: var(--accent-secondary);
 }
 
 /* Automatically adjust the number of country cards per row */
 .country-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
 }
 
 /* Display loading messages and API feedback */
@@ -512,9 +528,9 @@ main {
 .country-card {
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
-  border: 2px solid transparent;
+  border: 2px solid var(--accent-secondary);
   border-radius: var(--radius-medium);
   overflow: hidden;
   text-decoration: none;
@@ -526,7 +542,7 @@ main {
 /* Lift the card slightly when users hover over it */
 .country-card:hover {
   transform: translateY(-5px);
-  border-color: var(--accent-secondary);
+  border-color: var(--accent-primary);
 }
 
 /* Highlight cards during keyboard navigation */
@@ -535,38 +551,70 @@ main {
   outline-offset: 4px;
 }
 
-/* Display flags consistently without distorting their proportions */
+/* Display flags consistently without cropping or distorting their proportions */
 .country-card img {
+  display: block;
   width: 100%;
-  height: 180px;
+  height: 220px;
+  padding: 24px 24px 0;
+  box-sizing: border-box;
   object-fit: contain;
   background-color: var(--bg-primary);
 }
 
 /* Add breathing room around country information */
 .card-content {
-  padding: 24px;
+  position: relative;
+  padding: 24px 28px 28px;
 }
 
 /* Emphasize the country name */
 .card-content h3 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin-bottom: 16px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;;
+  margin-bottom: 20px;
   overflow-wrap: anywhere;
+  padding-right: 44px;
+}
+
+/* Display a theme-aware diagonal arrow on country cards */
+.card-content::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 30px;
+  height: 30px;
+  background-color: var(--accent-primary);
+  mask-image: url("assets/icons/arrow-up-right.svg");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+
+/* Move the arrow diagonally when interacting with a card */
+.country-card:hover .card-content::after,
+.country-card:focus-visible .card-content::after {
+  transform: translate(3px, -3px);
 }
 
 /* Style individual country statistics */
 .card-content p {
-  font-size: 0.95rem;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.5;
   color: var(--text-secondary);
   margin-bottom: 8px;
+  overflow-wrap: anywhere;
 }
 
 /* Distinguish statistic labels from their values */
 .card-content strong {
   color: var(--text-primary);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Maintain consistent card dimensions when flags are unavailable */
@@ -576,8 +624,8 @@ main {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 180px;
-  padding: 24px;
+  height: 220px;
+  padding: 24px 24px 0px;
   background-color: var(--bg-primary);
   color: var(--accent-secondary);
   font-family: var(--font-detail);
@@ -671,6 +719,12 @@ main {
   .country-details {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  /* Display two country cards per row */
+  .country-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap:24px;
   }
 }
 
@@ -881,6 +935,12 @@ main {
   .search-controls {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  /* Display one country card per row on mobile */
+  .country-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 }
 
